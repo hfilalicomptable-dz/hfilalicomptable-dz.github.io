@@ -429,7 +429,7 @@
         .join("\n");
 
       var mailto =
-        "mailto:contact@cfcc-dz.com?subject=" +
+        "mailto:h.filali.comptable@gmail.com?subject=" +
         encodeURIComponent(subject) +
         "&body=" +
         encodeURIComponent(body);
@@ -437,7 +437,7 @@
       if (status) {
         status.classList.remove("error");
         status.textContent =
-          "Ouverture de votre messagerie… Si rien ne s'ouvre, écrivez-nous à contact@cfcc-dz.com.";
+          "Ouverture de votre messagerie… Si rien ne s'ouvre, écrivez-nous à h.filali.comptable@gmail.com.";
       }
 
       window.location.href = mailto;

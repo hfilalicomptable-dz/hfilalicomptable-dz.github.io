@@ -32,7 +32,7 @@ python -m http.server 8080
 
 ## À personnaliser avant publication
 
-- **Email** : `contact@cfcc-dz.com` est un placeholder. Remplacer partout (contact, formulaire, mentions légales, JSON-LD).
+- **Email** : `h.filali.comptable@gmail.com` est utilisé dans le contact, le formulaire, les mentions légales et le JSON-LD.
 - **Chiffres et témoignages** : les statistiques (8 ans, 180 clients, 98 %) et les trois témoignages sont des exemples. À remplacer par des données réelles.
 - **Mentions légales** : compléter forme juridique, immatriculation, agrément et directeur de la publication dans `mentions-legales.html`.
 - **Adresse / horaires** : repris de la fiche publique Google du cabinet. À vérifier.
