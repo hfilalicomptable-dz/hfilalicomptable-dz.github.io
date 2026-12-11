@@ -162,46 +162,6 @@ html[dir="rtl"] .dash-amount span {
   font-family: "Tajawal", var(--font-body);
 }
 
-/* ---------- Statistiques ---------- */
-html[dir="rtl"] .stat {
-  border-left: 0;
-  border-right: 1px solid var(--line);
-  padding-left: 1.6rem;
-  padding-right: 1.6rem;
-}
-
-html[dir="rtl"] .stat:first-child {
-  border-right: 0;
-  padding-right: 0;
-}
-
-html[dir="rtl"] .stat strong em {
-  margin-left: 0;
-  margin-right: 0.05em;
-}
-
-html[dir="rtl"] .stat > span {
-  font-size: 0.74rem;
-  font-weight: 700;
-  line-height: 1.5;
-  text-transform: none;
-}
-
-@media (max-width: 1024px) {
-  html[dir="rtl"] .stat:nth-child(3) {
-    border-right: 0;
-    padding-right: 0;
-  }
-
-  html[dir="rtl"] .stat:nth-child(even) {
-    border-right: 1px solid var(--line);
-  }
-
-  html[dir="rtl"] .stat:nth-child(odd) {
-    border-right: 0;
-  }
-}
-
 /* ---------- Services & capacités ---------- */
 html[dir="rtl"] .service-card::after,
 html[dir="rtl"] .cap-card::after {
@@ -393,10 +353,6 @@ html[dir="rtl"] .legal-inner .back {
 
 /* ---------- Mobile : positions miroir ---------- */
 @media (max-width: 720px) {
-  html[dir="rtl"] .stat {
-    padding: 0.2rem 1rem;
-  }
-
   html[dir="rtl"] .float-bilan {
     right: auto;
     left: 0;

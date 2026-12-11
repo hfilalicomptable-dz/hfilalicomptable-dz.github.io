@@ -936,57 +936,6 @@ html[data-theme="dark"] .theme-toggle .icon-moon {
 }
 
 /* =========================================================
-   STATS
-   ========================================================= */
-.stats {
-  background: var(--surface);
-  border-bottom: 1px solid var(--line);
-  padding: 2.8rem 0;
-}
-
-.stats-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-}
-
-.stat {
-  padding: 0.2rem 1.6rem;
-  border-left: 1px solid var(--line);
-}
-
-.stat:first-child {
-  border-left: 0;
-  padding-left: 0;
-}
-
-.stat strong {
-  display: block;
-  font-family: var(--font-display);
-  font-size: clamp(2.2rem, 3.6vw, 3rem);
-  font-weight: 600;
-  line-height: 1;
-  letter-spacing: -0.03em;
-  color: var(--heading);
-}
-
-.stat strong em {
-  font-style: normal;
-  font-size: 0.55em;
-  color: var(--emerald-deep);
-  margin-left: 0.05em;
-}
-
-.stat > span {
-  display: block;
-  margin-top: 0.55rem;
-  font-size: 0.7rem;
-  font-weight: 800;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-
-/* =========================================================
    SERVICES
    ========================================================= */
 .services {
@@ -2815,16 +2764,6 @@ html[data-theme="dark"] .to-top:hover {
     display: block;
   }
 
-  .stats-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1.5rem 0;
-  }
-
-  .stat:nth-child(3) {
-    border-left: 0;
-    padding-left: 0;
-  }
-
   .contact-info,
   .contact-form {
     padding: 2.2rem;
@@ -2960,14 +2899,6 @@ html[data-theme="dark"] .to-top:hover {
 
   .hero-lead {
     font-size: 0.95rem;
-  }
-
-  .stats-grid {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .stat {
-    padding: 0.2rem 1rem;
   }
 
   .method-grid {

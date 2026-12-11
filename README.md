@@ -46,8 +46,7 @@ python -m http.server 8080
 ## À personnaliser avant publication
 
 - **Email** : `h.filali.comptable@gmail.com` est utilisé dans le contact, le formulaire, les mentions légales et le JSON-LD.
-- **Chiffres** : les statistiques (8 ans, 180 clients, 7 expertises, 2 langues) sont des exemples. À remplacer par des données réelles.
-- **Mentions légales** : compléter forme juridique, immatriculation, agrément et directeur de la publication dans `mentions-legales.html` et `ar/mentions-legales.html`.
+- **Mentions légales** : publiées sous la responsabilité de Maître Filali H. (directeur de la publication). Compléter l'immatriculation et l'agrément dans `mentions-legales.html` et `ar/mentions-legales.html` si le cabinet souhaite les afficher.
 - **Adresse / horaires** : repris de la fiche publique Google du cabinet. À vérifier.
 - **Formulaire** : il ouvre la messagerie du visiteur (`mailto:`). Pour un envoi direct sans messagerie, brancher un service comme Formspree, Netlify Forms ou un backend.
 - **Carte** : iframe Google Maps sans clé API, centrée sur les coordonnées du cabinet (36.7257475, 3.4123808). Le bouton « Itinéraire » ouvre Google Maps.

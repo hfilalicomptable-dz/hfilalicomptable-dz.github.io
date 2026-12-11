@@ -213,51 +213,6 @@
     });
   }
 
-  /* ---------- Compteurs ---------- */
-  var counters = $$(".counter");
-  var numberFormat = new Intl.NumberFormat("fr-FR");
-
-  function animateCounter(el) {
-    var target = parseInt(el.getAttribute("data-target"), 10) || 0;
-    if (reduceMotion) {
-      el.textContent = numberFormat.format(target);
-      return;
-    }
-    var duration = 1500;
-    var start = null;
-
-    function tick(now) {
-      if (start === null) start = now;
-      var progress = Math.min((now - start) / duration, 1);
-      var eased = 1 - Math.pow(1 - progress, 3);
-      el.textContent = numberFormat.format(Math.round(target * eased));
-      if (progress < 1) window.requestAnimationFrame(tick);
-    }
-
-    window.requestAnimationFrame(tick);
-  }
-
-  if (counters.length) {
-    if ("IntersectionObserver" in window) {
-      var counterObserver = new IntersectionObserver(
-        function (entries) {
-          entries.forEach(function (entry) {
-            if (entry.isIntersecting) {
-              animateCounter(entry.target);
-              counterObserver.unobserve(entry.target);
-            }
-          });
-        },
-        { threshold: 0.5 }
-      );
-      counters.forEach(function (counter) {
-        counterObserver.observe(counter);
-      });
-    } else {
-      counters.forEach(animateCounter);
-    }
-  }
-
   /* ---------- Simulateur de coût employeur ---------- */
   var salary = $("#salary");
   if (salary) {
