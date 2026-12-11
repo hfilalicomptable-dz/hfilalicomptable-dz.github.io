@@ -4,6 +4,37 @@
 (function () {
   "use strict";
 
+  /* ---------- Langue de la page ---------- */
+  var LANG = document.documentElement.lang === "ar" ? "ar" : "fr";
+  var UI = {
+    fr: {
+      themeToLight: "Activer le mode clair",
+      themeToDark: "Activer le mode sombre",
+      themeTitleLight: "Mode clair",
+      themeTitleDark: "Mode sombre",
+      menuOpen: "Ouvrir le menu",
+      menuClose: "Fermer le menu",
+      required: "Merci de compléter les champs obligatoires.",
+      mailOpening: "Ouverture de votre messagerie… Si rien ne s'ouvre, écrivez-nous à h.filali.comptable@gmail.com.",
+      mailSubject: "Demande via le site CFCC",
+      currency: " DA",
+      labels: { name: "Nom", email: "Email", company: "Entreprise / association", subject: "Sujet" }
+    },
+    ar: {
+      themeToLight: "تفعيل الوضع الفاتح",
+      themeToDark: "تفعيل الوضع الداكن",
+      themeTitleLight: "الوضع الفاتح",
+      themeTitleDark: "الوضع الداكن",
+      menuOpen: "فتح القائمة",
+      menuClose: "إغلاق القائمة",
+      required: "يرجى إكمال الحقول الإلزامية.",
+      mailOpening: "يتم فتح تطبيق البريد… إن لم يُفتح، راسلونا على h.filali.comptable@gmail.com.",
+      mailSubject: "طلب عبر موقع CFCC",
+      currency: "\u00A0دج",
+      labels: { name: "الاسم", email: "البريد الإلكتروني", company: "المؤسسة / الجمعية", subject: "الموضوع" }
+    }
+  }[LANG];
+
   document.documentElement.classList.add("js");
 
   var $ = function (selector, scope) {
@@ -46,8 +77,8 @@
 
     if (themeToggle) {
       themeToggle.setAttribute("aria-pressed", String(dark));
-      themeToggle.setAttribute("aria-label", dark ? "Activer le mode clair" : "Activer le mode sombre");
-      themeToggle.setAttribute("title", dark ? "Mode clair" : "Mode sombre");
+      themeToggle.setAttribute("aria-label", dark ? UI.themeToLight : UI.themeToDark);
+      themeToggle.setAttribute("title", dark ? UI.themeTitleLight : UI.themeTitleDark);
     }
 
     if (themeMeta) themeMeta.setAttribute("content", dark ? "#071722" : "#0A2233");
@@ -109,7 +140,7 @@
     nav.classList.remove("is-open");
     menuToggle.classList.remove("is-active");
     menuToggle.setAttribute("aria-expanded", "false");
-    menuToggle.setAttribute("aria-label", "Ouvrir le menu");
+    menuToggle.setAttribute("aria-label", UI.menuOpen);
     if (header) header.classList.remove("menu-open");
   }
 
@@ -119,7 +150,7 @@
       nav.classList.toggle("is-open", open);
       menuToggle.classList.toggle("is-active", open);
       menuToggle.setAttribute("aria-expanded", String(open));
-      menuToggle.setAttribute("aria-label", open ? "Fermer le menu" : "Ouvrir le menu");
+      menuToggle.setAttribute("aria-label", open ? UI.menuClose : UI.menuOpen);
       if (header) header.classList.toggle("menu-open", open);
     });
 
@@ -239,7 +270,7 @@
     var WORK_DAYS = 218;
 
     function formatDA(value) {
-      return new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 0 }).format(Math.round(value)) + " DA";
+      return new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 0 }).format(Math.round(value)) + UI.currency;
     }
 
     function updateSimulator() {
@@ -265,7 +296,7 @@
 
   /* ---------- Fiches services ---------- */
   var dialog = $("#serviceDialog");
-  var services = {
+  var servicesFr = {
     fiscal: {
       kicker: "Analyse fiscale",
       title: "Analyse fiscale des plans financiers",
@@ -338,6 +369,81 @@
     }
   };
 
+  var servicesAr = {
+    fiscal: {
+      kicker: "التحليل الجبائي",
+      title: "التحليل الجبائي للمخططات المالية",
+      desc: "قبل الاستثمار أو الاقتراض أو التوسع، ندرس سيناريوهاتكم من زاوية جبائية. الهدف: تجنب المفاجآت غير السارة واغتنام الفرص المناسبة.",
+      points: [
+        "سيناريوهات مرقّمة ومقارنة (الأشكال القانونية، الأنظمة، التمويل)",
+        "تحسين جبائي في احترام تام للتشريع",
+        "متابعة الأنظمة الجبائية السارية"
+      ]
+    },
+    audit: {
+      kicker: "تدقيق الحسابات",
+      title: "تدقيق الحسابات",
+      desc: "نظرة مستقلة إلى حساباتكم، لطمأنة شركائكم وتأمين قراراتكم. نتحقق ونوثق ونشرح، دون تعقيد غير ضروري.",
+      points: [
+        "تدقيق القوائم المالية السنوية والإجراءات",
+        "تشخيص المخاطر والرقابة الداخلية",
+        "توصيات عملية مرتبة حسب الأولوية"
+      ]
+    },
+    paie: {
+      kicker: "الشؤون الاجتماعية والأجور",
+      title: "محاسبة الأجور",
+      desc: "كشوف الأجور، الاشتراكات، التصريحات: فريقكم يتقاضى أجره في الوقت المحدد كل شهر، وتبقون مطابقين للالتزامات الاجتماعية.",
+      points: [
+        "إعداد كشوف الأجور",
+        "التصريحات الاجتماعية الشهرية والسنوية",
+        "استشارة حول العقود وإدارة الموارد البشرية"
+      ]
+    },
+    generale: {
+      kicker: "المحاسبة",
+      title: "المحاسبة العامة",
+      desc: "المسك، المراجعة، الميزانيات: حسابات دقيقة وجاهزة لبنوككم ومموّليكم ومستثمريكم. تحافظون على رؤية واضحة شهراً بعد شهر.",
+      points: [
+        "مسك ومراجعة المحاسبة",
+        "إعداد القوائم المالية",
+        "لوحات متابعة وتقارير دورية"
+      ]
+    },
+    planification: {
+      kicker: "القيادة المالية",
+      title: "التخطيط المالي",
+      desc: "الميزانية، الخزينة، التوقعات: نحوّل أرقامكم إلى خارطة طريق. ترون بعيداً وتحافظون على الاتجاه حتى عند تسارع النشاط.",
+      points: [
+        "توقعات الخزينة والميزانية",
+        "سيناريوهات النمو والتمويل",
+        "مؤشرات قيادة حسب المقاس"
+      ]
+    },
+    administratif: {
+      kicker: "الدعم",
+      title: "الخدمات الإدارية",
+      desc: "الفوترة، المتابعات، الإجراءات: نتكفل بالمهام التي تبعدكم عن مهنتكم. تستعيدون وقتكم ونحن نحافظ على الإيقاع.",
+      points: [
+        "الفوترة ومتابعة التسديدات",
+        "متابعة الزبائن وإدارة الآجال",
+        "الإجراءات الإدارية والقانونية الجارية"
+      ]
+    },
+    commissariat: {
+      kicker: "التدقيق القانوني",
+      title: "مهام محافظ الحسابات",
+      desc: "شهادة دقيقة ومستقلة على حساباتكم: أساس الثقة لمساهميكم ومموّليكم وشركائكم.",
+      points: [
+        "المهمة القانونية لشهادة الحسابات",
+        "التحقق من الإجراءات والرقابة الداخلية",
+        "تقارير واضحة مطابقة للالتزامات"
+      ]
+    }
+  };
+
+  var services = LANG === "ar" ? servicesAr : servicesFr;
+
   if (dialog && typeof dialog.showModal === "function") {
     var dialogKicker = $("#dialogKicker");
     var dialogTitle = $("#dialogTitle");
@@ -403,7 +509,7 @@
 
       if (!form.reportValidity()) {
         if (status) {
-          status.textContent = "Merci de compléter les champs obligatoires.";
+          status.textContent = UI.required;
           status.classList.add("error");
         }
         return;
@@ -416,12 +522,12 @@
       var service = String(data.get("service") || "").trim();
       var message = String(data.get("message") || "").trim();
 
-      var subject = "Demande via le site CFCC" + (service ? " — " + service : "");
+      var subject = UI.mailSubject + (service ? " — " + service : "");
       var body = [
-        "Nom : " + name,
-        "Email : " + email,
-        company ? "Entreprise / association : " + company : "",
-        service ? "Sujet : " + service : "",
+        UI.labels.name + " : " + name,
+        UI.labels.email + " : " + email,
+        company ? UI.labels.company + " : " + company : "",
+        service ? UI.labels.subject + " : " + service : "",
         "",
         message
       ]
@@ -436,8 +542,7 @@
 
       if (status) {
         status.classList.remove("error");
-        status.textContent =
-          "Ouverture de votre messagerie… Si rien ne s'ouvre, écrivez-nous à h.filali.comptable@gmail.com.";
+        status.textContent = UI.mailOpening;
       }
 
       window.location.href = mailto;
