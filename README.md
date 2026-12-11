@@ -2,6 +2,8 @@
 
 Site vitrine statique du cabinet **CFCC** (comptabilité, fiscalité & commissariat aux comptes), à Boudouaou (Boumerdès, Algérie).
 
+**En ligne : https://hfilalicomptable-dz.github.io**
+
 ## Structure
 
 ```
@@ -39,32 +41,18 @@ python -m http.server 8080
 
 ## Publication sur GitHub Pages — `hfilalicomptable-dz.github.io`
 
-> Le site est publié depuis le compte GitHub **`hfilalicomptable-dz`**. Le dépôt doit s'appeler exactement **`hfilalicomptable-dz.github.io`** pour être servi à la racine du domaine.
+> Le site est en ligne : **https://hfilalicomptable-dz.github.io**. Il est servi par le dépôt public **`hfilalicomptable-dz/hfilalicomptable-dz.github.io`**, branche `main`, dossier racine. GitHub Pages est déjà activé.
 
-1. **Compte** : le compte GitHub `hfilalicomptable-dz` doit être créé et son email vérifié.
-2. **Dépôt** : nom exact **`hfilalicomptable-dz.github.io`**, visibilité **Public**.
-3. **Pousser le site** depuis ce dossier :
+Pour publier une modification :
 
 ```powershell
 cd C:\Users\fujitsu\cfcc-site
 git add .
 git commit -m "Mise à jour du site"
-git remote add origin https://github.com/hfilalicomptable-dz/hfilalicomptable-dz.github.io.git
-git push -u origin main
-```
-
-La première fois, Git Credential Manager ouvre une fenêtre de connexion GitHub dans le navigateur : autoriser l'accès.
-
-4. **Activer Pages** : dépôt → *Settings* → *Pages* → *Build and deployment* → Source : **Deploy from a branch** → Branche **main**, dossier **/(root)** → *Save*.
-5. Le site est en ligne sous 1 à 3 minutes : **https://hfilalicomptable-dz.github.io**
-
-Pour mettre à jour plus tard :
-
-```powershell
-git add .
-git commit -m "Mise à jour du site"
 git push
 ```
+
+Le rebuild GitHub Pages prend ensuite 1 à 3 minutes.
 
 ## Domaine personnalisé (plus tard)
 
