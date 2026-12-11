@@ -1,0 +1,419 @@
+/* =========================================================
+   CFCC — version arabe (RTL)
+   Chargé après styles.css, uniquement sur les pages /ar/.
+   Ne modifie ni les couleurs ni le mode sombre.
+   ========================================================= */
+
+/* ---------- Typographie arabe ---------- */
+html[dir="rtl"] body {
+  font-family: "Tajawal", var(--font-body);
+  letter-spacing: 0;
+}
+
+html[dir="rtl"] h1,
+html[dir="rtl"] h2,
+html[dir="rtl"] h3,
+html[dir="rtl"] h4,
+html[dir="rtl"] .legal-inner h1,
+html[dir="rtl"] .legal-inner h2 {
+  font-family: "Amiri", var(--font-display);
+  letter-spacing: 0;
+  line-height: 1.34;
+}
+
+html[dir="rtl"] .hero-copy h1 {
+  line-height: 1.28;
+}
+
+html[dir="rtl"] .section-head h2,
+html[dir="rtl"] .why-copy h2,
+html[dir="rtl"] .faq-head h2 {
+  line-height: 1.3;
+}
+
+html[dir="rtl"] h2 em,
+html[dir="rtl"] h1 em,
+html[dir="rtl"] .why-quote p,
+html[dir="rtl"] .service-index,
+html[dir="rtl"] .why-num {
+  font-style: normal;
+}
+
+/* L'espacement des lettres casse la liaison arabe. */
+html[dir="rtl"] body * {
+  letter-spacing: 0;
+}
+
+html[dir="rtl"] .eyebrow {
+  font-size: 0.74rem;
+  font-weight: 700;
+  line-height: 1.5;
+  text-transform: none;
+}
+
+html[dir="rtl"] .eyebrow > span:first-child {
+  width: 22px;
+}
+
+/* ---------- Navigation & en-tête ---------- */
+html[dir="rtl"] .skip-link {
+  left: auto;
+  right: 0.75rem;
+}
+
+html[dir="rtl"] .scroll-progress span {
+  transform-origin: right;
+}
+
+html[dir="rtl"] .nav > a:not(.btn)::after {
+  left: auto;
+  right: 0;
+  transform-origin: left;
+}
+
+html[dir="rtl"] .nav > a:not(.btn):hover::after,
+html[dir="rtl"] .nav > a[aria-current="true"]::after {
+  transform-origin: right;
+}
+
+/* ---------- Flèches ---------- */
+html[dir="rtl"] .btn .arrow,
+html[dir="rtl"] .arrow,
+html[dir="rtl"] .service-link span[aria-hidden="true"],
+html[dir="rtl"] .footer-cta span,
+html[dir="rtl"] .map-actions .btn span[aria-hidden="true"] {
+  display: inline-block;
+  transform: scaleX(-1);
+}
+
+html[dir="rtl"] .btn:hover .arrow {
+  transform: translateX(-4px) scaleX(-1);
+}
+
+html[dir="rtl"] .service-link:hover span {
+  transform: translateX(-4px) scaleX(-1);
+}
+
+html[dir="rtl"] .service-link {
+  text-align: right;
+}
+
+/* ---------- Héro ---------- */
+html[dir="rtl"] .hero {
+  background:
+    radial-gradient(60% 70% at 15% 15%, rgba(221, 243, 233, 0.85), transparent 65%),
+    radial-gradient(45% 55% at 90% 70%, rgba(242, 226, 182, 0.35), transparent 70%),
+    linear-gradient(180deg, #faf7f1 0%, var(--cream) 100%);
+}
+
+html[dir="rtl"][data-theme="dark"] .hero {
+  background:
+    radial-gradient(60% 70% at 15% 15%, rgba(22, 163, 116, 0.16), transparent 65%),
+    radial-gradient(45% 55% at 90% 70%, rgba(217, 180, 91, 0.1), transparent 70%),
+    linear-gradient(180deg, #081b28 0%, var(--bg) 100%);
+}
+
+html[dir="rtl"] .hero-glow-a {
+  right: auto;
+  left: 6%;
+}
+
+html[dir="rtl"] .hero-glow-b {
+  left: auto;
+  right: -100px;
+}
+
+html[dir="rtl"] .hero-note,
+html[dir="rtl"] .hero-actions {
+  flex-wrap: wrap;
+}
+
+html[dir="rtl"] .float-bilan {
+  right: auto;
+  left: -0.6rem;
+}
+
+html[dir="rtl"] .float-tax {
+  left: auto;
+  right: -1.9rem;
+}
+
+html[dir="rtl"] .float-rating {
+  right: auto;
+  left: -1rem;
+}
+
+html[dir="rtl"] .dash-trend,
+html[dir="rtl"] .dash-amount,
+html[dir="rtl"] .float-card strong,
+html[dir="rtl"] .sim-field-top output,
+html[dir="rtl"] .sim-total strong,
+html[dir="rtl"] .sim-split strong,
+html[dir="rtl"] .sim-daily strong {
+  font-family: "Tajawal", var(--font-body);
+}
+
+html[dir="rtl"] .dash-amount {
+  direction: ltr;
+  text-align: right;
+}
+
+html[dir="rtl"] .dash-amount span {
+  font-family: "Tajawal", var(--font-body);
+}
+
+/* ---------- Statistiques ---------- */
+html[dir="rtl"] .stat {
+  border-left: 0;
+  border-right: 1px solid var(--line);
+  padding-left: 1.6rem;
+  padding-right: 1.6rem;
+}
+
+html[dir="rtl"] .stat:first-child {
+  border-right: 0;
+  padding-right: 0;
+}
+
+html[dir="rtl"] .stat strong em {
+  margin-left: 0;
+  margin-right: 0.05em;
+}
+
+html[dir="rtl"] .stat > span {
+  font-size: 0.74rem;
+  font-weight: 700;
+  line-height: 1.5;
+  text-transform: none;
+}
+
+@media (max-width: 1024px) {
+  html[dir="rtl"] .stat:nth-child(3) {
+    border-right: 0;
+    padding-right: 0;
+  }
+
+  html[dir="rtl"] .stat:nth-child(even) {
+    border-right: 1px solid var(--line);
+  }
+
+  html[dir="rtl"] .stat:nth-child(odd) {
+    border-right: 0;
+  }
+}
+
+/* ---------- Services & capacités ---------- */
+html[dir="rtl"] .service-card::after,
+html[dir="rtl"] .cap-card::after {
+  right: auto;
+  left: -60px;
+}
+
+html[dir="rtl"] .cap-card::after {
+  left: -70px;
+}
+
+html[dir="rtl"] .service-index {
+  right: auto;
+  left: 1.35rem;
+  font-family: "Tajawal", var(--font-body);
+}
+
+html[dir="rtl"] .service-card h3,
+html[dir="rtl"] .cap-card h3 {
+  line-height: 1.4;
+}
+
+html[dir="rtl"] .cap-list li {
+  padding-left: 0;
+  padding-right: 1.35rem;
+}
+
+html[dir="rtl"] .cap-list li::before {
+  left: auto;
+  right: 0;
+}
+
+/* ---------- Simulateur ---------- */
+html[dir="rtl"] .sim-field input[type="range"] {
+  direction: ltr;
+}
+
+html[dir="rtl"] .sim-scale {
+  direction: ltr;
+  font-size: 0.7rem;
+}
+
+html[dir="rtl"] .sim-field-top label,
+html[dir="rtl"] .sim-total span,
+html[dir="rtl"] .sim-split small {
+  font-size: 0.78rem;
+  letter-spacing: 0;
+}
+
+html[dir="rtl"] .sim-disclaimer {
+  line-height: 1.7;
+}
+
+/* ---------- Pourquoi / méthode ---------- */
+html[dir="rtl"] .why-list li:hover {
+  transform: translateX(-6px);
+}
+
+html[dir="rtl"] .why-quote p {
+  line-height: 1.6;
+}
+
+html[dir="rtl"] .quote-mark {
+  left: auto;
+  right: 1rem;
+}
+
+html[dir="rtl"] .method-step::before {
+  left: auto;
+  right: 1.6rem;
+}
+
+html[dir="rtl"] .step-num {
+  font-family: "Tajawal", var(--font-body);
+}
+
+/* ---------- FAQ ---------- */
+html[dir="rtl"] .faq-list summary {
+  padding-right: 0;
+  padding-left: 2.2rem;
+  line-height: 1.55;
+}
+
+html[dir="rtl"] .faq-list summary::after {
+  right: auto;
+  left: 0;
+}
+
+html[dir="rtl"] .faq-a p {
+  line-height: 1.75;
+}
+
+/* ---------- Contact & formulaire ---------- */
+html[dir="rtl"] .contact-list small,
+html[dir="rtl"] .contact-badge,
+html[dir="rtl"] .field label,
+html[dir="rtl"] .footer-col h4 {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+html[dir="rtl"] .contact-badge {
+  font-size: 0.68rem;
+}
+
+html[dir="rtl"] .contact-list strong,
+html[dir="rtl"] .contact-list a {
+  line-height: 1.6;
+}
+
+html[dir="rtl"] #email {
+  direction: ltr;
+  text-align: right;
+}
+
+html[dir="rtl"] .contact-list a[href^="mailto:"],
+html[dir="rtl"] .contact-list a[href^="tel:"],
+html[dir="rtl"] .form-note a[href^="mailto:"],
+html[dir="rtl"] .legal-inner a[href^="mailto:"],
+html[dir="rtl"] .legal-inner a[href^="tel:"] {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+html[dir="rtl"] .form-note,
+html[dir="rtl"] .form-status,
+html[dir="rtl"] .form-sub {
+  line-height: 1.7;
+}
+
+/* ---------- Carte ---------- */
+html[dir="rtl"] .map-card {
+  left: auto;
+  right: 2rem;
+}
+
+html[dir="rtl"] .map-card p,
+html[dir="rtl"] .map-card .map-note {
+  line-height: 1.65;
+}
+
+/* ---------- Pied de page ---------- */
+html[dir="rtl"] .footer-bottom {
+  flex-wrap: wrap;
+}
+
+/* ---------- Retour en haut, dialogue ---------- */
+html[dir="rtl"] .to-top {
+  right: auto;
+  left: 1.4rem;
+}
+
+html[dir="rtl"] .dialog-close {
+  right: auto;
+  left: 1rem;
+}
+
+html[dir="rtl"] .dialog-points li {
+  padding-left: 0;
+  padding-right: 1.6rem;
+  line-height: 1.65;
+}
+
+html[dir="rtl"] .dialog-points li::before {
+  left: auto;
+  right: 0;
+}
+
+html[dir="rtl"] .dialog-desc {
+  line-height: 1.7;
+}
+
+/* ---------- Pages légales ---------- */
+html[dir="rtl"] .legal-inner ul {
+  padding-left: 0;
+  padding-right: 1.2rem;
+}
+
+html[dir="rtl"] .legal-inner p,
+html[dir="rtl"] .legal-inner li {
+  line-height: 1.9;
+}
+
+html[dir="rtl"] .legal-inner .back {
+  direction: rtl;
+}
+
+/* ---------- Mobile : positions miroir ---------- */
+@media (max-width: 720px) {
+  html[dir="rtl"] .stat {
+    padding: 0.2rem 1rem;
+  }
+
+  html[dir="rtl"] .float-bilan {
+    right: auto;
+    left: 0;
+  }
+
+  html[dir="rtl"] .float-tax {
+    left: auto;
+    right: 0;
+  }
+
+  html[dir="rtl"] .float-rating {
+    right: auto;
+    left: 0;
+  }
+
+  html[dir="rtl"] .map-card {
+    right: 1rem;
+    left: 1rem;
+  }
+}
