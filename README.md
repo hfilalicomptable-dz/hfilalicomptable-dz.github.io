@@ -17,6 +17,8 @@ cfcc-site/
 
 Aucune dépendance, aucun build : le site s'ouvre directement dans un navigateur. Les seules ressources externes sont Google Fonts et l'iframe Google Maps.
 
+Le bouton ☾ / ☀ dans l'en-tête bascule entre **mode clair et mode sombre**. Le choix est mémorisé dans le navigateur ; à défaut, le site suit la préférence système.
+
 ## Aperçu local
 
 Double-cliquer sur `index.html`, ou depuis ce dossier :

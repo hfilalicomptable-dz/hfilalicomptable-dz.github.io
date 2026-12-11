@@ -19,6 +19,62 @@
   var year = $("#year");
   if (year) year.textContent = String(new Date().getFullYear());
 
+  /* ---------- Thème clair / sombre ---------- */
+  var root = document.documentElement;
+  var themeToggle = $("#themeToggle");
+  var themeMeta = $('meta[name="theme-color"]');
+  var THEME_KEY = "cfcc-theme";
+  var systemDark = window.matchMedia("(prefers-color-scheme: dark)");
+
+  function readStoredTheme() {
+    try {
+      return localStorage.getItem(THEME_KEY);
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function currentTheme() {
+    return root.getAttribute("data-theme") === "dark" ? "dark" : "light";
+  }
+
+  function applyTheme(theme, persist) {
+    var dark = theme === "dark";
+
+    if (dark) root.setAttribute("data-theme", "dark");
+    else root.removeAttribute("data-theme");
+
+    if (themeToggle) {
+      themeToggle.setAttribute("aria-pressed", String(dark));
+      themeToggle.setAttribute("aria-label", dark ? "Activer le mode clair" : "Activer le mode sombre");
+      themeToggle.setAttribute("title", dark ? "Mode clair" : "Mode sombre");
+    }
+
+    if (themeMeta) themeMeta.setAttribute("content", dark ? "#071722" : "#0A2233");
+
+    if (persist) {
+      try {
+        localStorage.setItem(THEME_KEY, theme);
+      } catch (e) {}
+    }
+  }
+
+  if (themeToggle) {
+    applyTheme(currentTheme(), false);
+
+    themeToggle.addEventListener("click", function () {
+      applyTheme(currentTheme() === "dark" ? "light" : "dark", true);
+    });
+  }
+
+  function onSystemThemeChange(event) {
+    if (readStoredTheme()) return;
+    applyTheme(event.matches ? "dark" : "light", false);
+  }
+
+  if (systemDark.addEventListener) systemDark.addEventListener("change", onSystemThemeChange);
+  else if (systemDark.addListener) systemDark.addListener(onSystemThemeChange);
+
   /* ---------- Header, progression, retour en haut ---------- */
   var header = $("#header");
   var progressBar = $("#progressBar");
