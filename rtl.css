@@ -143,8 +143,8 @@ html[dir="rtl"] .float-rating {
   left: -1rem;
 }
 
-html[dir="rtl"] .dash-trend,
-html[dir="rtl"] .dash-amount,
+html[dir="rtl"] .dash-status strong,
+html[dir="rtl"] .dash-list li,
 html[dir="rtl"] .float-card strong,
 html[dir="rtl"] .sim-field-top output,
 html[dir="rtl"] .sim-total strong,
@@ -153,12 +153,7 @@ html[dir="rtl"] .sim-daily strong {
   font-family: "Tajawal", var(--font-body);
 }
 
-html[dir="rtl"] .dash-amount {
-  direction: ltr;
-  text-align: right;
-}
-
-html[dir="rtl"] .dash-amount span {
+html[dir="rtl"] .dash-tag {
   font-family: "Tajawal", var(--font-body);
 }
 
@@ -353,21 +348,6 @@ html[dir="rtl"] .legal-inner .back {
 
 /* ---------- Mobile : positions miroir ---------- */
 @media (max-width: 720px) {
-  html[dir="rtl"] .float-bilan {
-    right: auto;
-    left: 0;
-  }
-
-  html[dir="rtl"] .float-tax {
-    left: auto;
-    right: 0;
-  }
-
-  html[dir="rtl"] .float-rating {
-    right: auto;
-    left: 0;
-  }
-
   html[dir="rtl"] .map-card {
     right: 1rem;
     left: 1rem;
