@@ -2,7 +2,7 @@
 
 Site vitrine statique du cabinet **CFCC** (comptabilité, fiscalité & commissariat aux comptes), à Boudouaou (Boumerdès, Algérie).
 
-**En ligne : https://hfilalicomptable-dz.github.io**
+**En ligne : https://cfcc-filali.dz**
 
 ## Structure
 
@@ -18,6 +18,7 @@ cfcc-site/
 ├── script.js             # menu, animations, compteurs, simulateur, formulaire (FR/AR)
 ├── robots.txt
 ├── sitemap.xml
+├── CNAME                 # domaine personnalisé cfcc-filali.dz
 └── .nojekyll             # nécessaire pour GitHub Pages
 ```
 
@@ -51,9 +52,9 @@ python -m http.server 8080
 - **Formulaire** : il ouvre la messagerie du visiteur (`mailto:`). Pour un envoi direct sans messagerie, brancher un service comme Formspree, Netlify Forms ou un backend.
 - **Carte** : iframe Google Maps sans clé API, centrée sur les coordonnées du cabinet (36.7257475, 3.4123808). Le bouton « Itinéraire » ouvre Google Maps.
 
-## Publication sur GitHub Pages — `hfilalicomptable-dz.github.io`
+## Publication sur GitHub Pages — `cfcc-filali.dz`
 
-> Le site est en ligne : **https://hfilalicomptable-dz.github.io**. Il est servi par le dépôt public **`hfilalicomptable-dz/hfilalicomptable-dz.github.io`**, branche `main`, dossier racine. GitHub Pages est déjà activé.
+> Le site est servi par le dépôt public **`hfilalicomptable-dz/hfilalicomptable-dz.github.io`**, branche `main`, dossier racine. GitHub Pages est déjà activé. Le domaine **`cfcc-filali.dz`** est déclaré dans le fichier `CNAME`.
 
 Pour publier une modification :
 
@@ -66,6 +67,25 @@ git push
 
 Le rebuild GitHub Pages prend ensuite 1 à 3 minutes.
 
-## Domaine personnalisé (plus tard)
+## Domaine personnalisé — `cfcc-filali.dz`
 
-Acheter un domaine (ex. `cfcc-dz.com`), puis dans *Settings → Pages → Custom domain* saisir le domaine et créer chez le registrar un enregistrement `CNAME` vers `hfilalicomptable-dz.github.io`. GitHub fournit ensuite un certificat HTTPS automatique.
+Le domaine est déclaré dans le fichier `CNAME`. Pour que GitHub Pages le serve, la zone DNS doit pointer vers GitHub :
+
+| Type | Nom | Valeur |
+| --- | --- | --- |
+| A | `@` | `185.199.108.153` |
+| A | `@` | `185.199.109.153` |
+| A | `@` | `185.199.110.153` |
+| A | `@` | `185.199.111.153` |
+| CNAME | `www` | `hfilalicomptable-dz.github.io` |
+
+En IPv6 (facultatif) : `AAAA @ 2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153`.
+
+Ordre de bascule :
+
+1. Créer les enregistrements ci-dessus chez le registrar.
+2. Vérifier que le domaine résout vers GitHub (`nslookup cfcc-filali.dz`).
+3. Fusionner la branche `domaine-cfcc-filali` dans `main` : le fichier `CNAME` active le domaine.
+4. Dans *Settings → Pages*, vérifier le domaine personnalisé, puis cocher **Enforce HTTPS** dès que le certificat est prêt.
+
+Tant que le domaine ne résout pas, garder `main` sans `CNAME` : GitHub redirigerait l'adresse `github.io` vers un domaine inaccessible.
