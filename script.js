@@ -253,21 +253,23 @@
   var dialog = $("#serviceDialog");
   var servicesFr = {
     fiscal: {
-      kicker: "Analyse fiscale",
-      title: "Analyse fiscale des plans financiers",
-      desc: "Avant d'investir, d'emprunter ou de vous développer, nous passons vos scénarios au crible fiscal. L'objectif : éviter les mauvaises surprises et saisir les bonnes opportunités.",
+      kicker: "Fiscalité",
+      title: "Fiscalité & optimisation",
+      desc: "Nous sécurisons votre situation fiscale au quotidien et vous accompagnons lors des contrôles. L'objectif : payer ce qui est dû, ni plus ni moins, dans le strict respect de la réglementation.",
       points: [
-        "Scénarios chiffrés et comparés (statuts, régimes, financements)",
-        "Optimisation dans le strict respect de la réglementation",
+        "Conseil en optimisation fiscale et gestion des charges",
+        "Documents fiscaux : bilans fiscaux, annexes et liasse fiscale",
+        "Assistance lors des contrôles fiscaux",
         "Veille sur les dispositifs fiscaux en vigueur"
       ]
     },
     audit: {
-      kicker: "Audit comptable",
-      title: "Audits comptables",
-      desc: "Un regard indépendant sur vos comptes, pour rassurer vos partenaires et sécuriser vos décisions. Nous vérifions, documentons et expliquons, sans jargon inutile.",
+      kicker: "Audit & contrôle",
+      title: "Audit interne & contrôle de gestion",
+      desc: "Nous examinons vos processus et votre contrôle interne pour identifier les points faibles et renforcer vos procédures.",
       points: [
-        "Audit des comptes annuels et des processus",
+        "Audit interne et contrôle de gestion",
+        "Analyse des processus et des procédures internes",
         "Diagnostic des risques et du contrôle interne",
         "Recommandations concrètes et priorisées"
       ]
@@ -283,64 +285,79 @@
       ]
     },
     generale: {
-      kicker: "Comptabilité",
-      title: "Comptabilité générale",
-      desc: "Tenue, révision, bilans : des comptes impeccables, prêts pour vos banques, vos financeurs et vos investisseurs. Vous gardez une vision claire, mois après mois.",
+      kicker: "Expertise comptable",
+      title: "Expertise comptable",
+      desc: "De la tenue quotidienne à l'arrêté des comptes, nous produisons des états financiers fiables ainsi que les documents fiscaux attendus : bilans fiscaux, annexes et liasse fiscale.",
       points: [
-        "Tenue et révision de la comptabilité",
+        "Tenue, arrêté et révision des comptes",
         "Établissement des états financiers",
+        "Bilans fiscaux, annexes et liasse fiscale",
         "Tableaux de bord et reporting périodique"
       ]
     },
     planification: {
-      kicker: "Pilotage",
-      title: "Planification financière",
-      desc: "Budget, trésorerie, prévisionnel : nous transformons vos chiffres en feuille de route. Vous voyez loin et gardez le cap, même quand l'activité s'accélère.",
+      kicker: "Stratégie & études",
+      title: "Conseil stratégique & études",
+      desc: "Nous vous accompagnons dans vos décisions de croissance, de restructuration ou de financement, avec des études chiffrées et des scénarios clairs.",
       points: [
-        "Prévisionnel de trésorerie et budget",
-        "Scénarios de croissance et de financement",
-        "Indicateurs de pilotage sur mesure"
+        "Conseil stratégique : croissance, restructuration, fusion, partenariat",
+        "Études de marché et business plan",
+        "Étude technico-économique pour vos dossiers de crédit et de financement",
+        "Scénarios de croissance et de financement"
       ]
     },
     administratif: {
       kicker: "Support",
       title: "Services administratifs",
-      desc: "Facturation, relances, formalités : nous prenons en charge les tâches qui vous éloignent de votre métier. Vous récupérez du temps, nous tenons la cadence.",
+      desc: "Facturation, relances, formalités : nous prenons en charge les tâches qui vous éloignent de votre métier, y compris la rédaction de vos rapports de gestion et d'activité.",
       points: [
         "Facturation et suivi des règlements",
         "Relances clients et gestion des échéances",
-        "Formalités administratives et juridiques courantes"
+        "Formalités administratives et juridiques courantes",
+        "Rédaction des rapports de gestion et d'activité"
       ]
     },
     commissariat: {
       kicker: "Audit légal",
       title: "Commissariat aux comptes",
-      desc: "Une certification rigoureuse et indépendante de vos comptes : le socle de confiance de vos actionnaires, financeurs et partenaires.",
+      desc: "Notre mission légale consiste à vérifier la conformité et la sincérité des états financiers. Nous produisons les rapports d'audit et d'observation attendus et vous assistons dans le cadre de vos obligations légales.",
       points: [
-        "Mission légale de certification des comptes",
-        "Vérification des procédures et du contrôle interne",
-        "Rapports clairs, conformes aux obligations"
+        "Vérification de la conformité et de la sincérité des états financiers",
+        "Rapports d'audit et d'observation",
+        "Assistance dans le cadre des obligations légales"
+      ]
+    },
+    formation: {
+      kicker: "Formation",
+      title: "Formation",
+      desc: "Nous sensibilisons vos équipes aux nouvelles réglementations comptables, avec des exemples concrets et des réponses à vos questions pratiques.",
+      points: [
+        "Sensibilisation aux nouvelles réglementations comptables",
+        "Sessions adaptées à vos équipes",
+        "Échanges pratiques autour de vos cas concrets"
       ]
     }
   };
 
   var servicesAr = {
     fiscal: {
-      kicker: "التحليل الجبائي",
-      title: "التحليل الجبائي للمخططات المالية",
-      desc: "قبل الاستثمار أو الاقتراض أو التوسع، ندرس سيناريوهاتكم من زاوية جبائية. الهدف: تجنب المفاجآت غير السارة واغتنام الفرص المناسبة.",
+      kicker: "الجباية",
+      title: "الجباية والتحسين الجبائي",
+      desc: "نؤمّن وضعيتكم الجبائية ونرافقكم عند المراقبات. الهدف: دفع ما هو مستحق، لا أكثر ولا أقل، في احترام تام للتشريع.",
       points: [
-        "سيناريوهات مرقّمة ومقارنة (الأشكال القانونية، الأنظمة، التمويل)",
-        "تحسين جبائي في احترام تام للتشريع",
+        "استشارة في التحسين الجبائي وإدارة الأعباء",
+        "الوثائق الجبائية: الميزانيات الجبائية والملاحق واللزمة الجبائية",
+        "المساعدة عند المراقبات الجبائية",
         "متابعة الأنظمة الجبائية السارية"
       ]
     },
     audit: {
-      kicker: "تدقيق الحسابات",
-      title: "تدقيق الحسابات",
-      desc: "نظرة مستقلة إلى حساباتكم، لطمأنة شركائكم وتأمين قراراتكم. نتحقق ونوثق ونشرح، دون تعقيد غير ضروري.",
+      kicker: "التدقيق الداخلي",
+      title: "التدقيق الداخلي ومراقبة التسيير",
+      desc: "نفحص عملياتكم ورقابتكم الداخلية لتحديد نقاط الضعف وتعزيز إجراءاتكم.",
       points: [
-        "تدقيق القوائم المالية السنوية والإجراءات",
+        "التدقيق الداخلي ومراقبة التسيير",
+        "تحليل العمليات والإجراءات الداخلية",
         "تشخيص المخاطر والرقابة الداخلية",
         "توصيات عملية مرتبة حسب الأولوية"
       ]
@@ -356,43 +373,56 @@
       ]
     },
     generale: {
-      kicker: "المحاسبة",
-      title: "المحاسبة العامة",
-      desc: "المسك، المراجعة، الميزانيات: حسابات دقيقة وجاهزة لبنوككم ومموّليكم ومستثمريكم. تحافظون على رؤية واضحة شهراً بعد شهر.",
+      kicker: "الخبرة المحاسبية",
+      title: "الخبرة المحاسبية",
+      desc: "من المسك اليومي إلى إقفال الحسابات، نُعدّ قوائم مالية موثوقة والوثائق الجبائية المطلوبة: الميزانيات الجبائية والملاحق واللزمة الجبائية.",
       points: [
-        "مسك ومراجعة المحاسبة",
+        "مسك وإقفال ومراجعة الحسابات",
         "إعداد القوائم المالية",
+        "الميزانيات الجبائية والملاحق واللزمة الجبائية",
         "لوحات متابعة وتقارير دورية"
       ]
     },
     planification: {
-      kicker: "القيادة المالية",
-      title: "التخطيط المالي",
-      desc: "الميزانية، الخزينة، التوقعات: نحوّل أرقامكم إلى خارطة طريق. ترون بعيداً وتحافظون على الاتجاه حتى عند تسارع النشاط.",
+      kicker: "الاستراتيجية والدراسات",
+      title: "الاستشارة الاستراتيجية والدراسات",
+      desc: "نرافقكم في قرارات النمو وإعادة الهيكلة والتمويل، بدراسات مرقّمة وسيناريوهات واضحة.",
       points: [
-        "توقعات الخزينة والميزانية",
-        "سيناريوهات النمو والتمويل",
-        "مؤشرات قيادة حسب المقاس"
+        "استشارة استراتيجية: النمو، إعادة الهيكلة، الاندماج، الشراكة",
+        "دراسات السوق ومخطط الأعمال",
+        "دراسة تقنية-اقتصادية لملفات القرض والتمويل",
+        "سيناريوهات النمو والتمويل"
       ]
     },
     administratif: {
       kicker: "الدعم",
       title: "الخدمات الإدارية",
-      desc: "الفوترة، المتابعات، الإجراءات: نتكفل بالمهام التي تبعدكم عن مهنتكم. تستعيدون وقتكم ونحن نحافظ على الإيقاع.",
+      desc: "الفوترة، المتابعات، الإجراءات: نتكفل بالمهام التي تبعدكم عن مهنتكم، بما في ذلك كتابة تقارير التسيير والنشاط.",
       points: [
         "الفوترة ومتابعة التسديدات",
         "متابعة الزبائن وإدارة الآجال",
-        "الإجراءات الإدارية والقانونية الجارية"
+        "الإجراءات الإدارية والقانونية الجارية",
+        "كتابة تقارير التسيير والنشاط"
       ]
     },
     commissariat: {
       kicker: "التدقيق القانوني",
       title: "مهام محافظ الحسابات",
-      desc: "شهادة دقيقة ومستقلة على حساباتكم: أساس الثقة لمساهميكم ومموّليكم وشركائكم.",
+      desc: "مهمتنا القانونية: التحقق من مطابقة وصحة القوائم المالية. نُعدّ تقارير التدقيق والملاحظات ونرافقكم في إطار التزاماتكم القانونية.",
       points: [
-        "المهمة القانونية لشهادة الحسابات",
-        "التحقق من الإجراءات والرقابة الداخلية",
-        "تقارير واضحة مطابقة للالتزامات"
+        "التحقق من مطابقة وصحة القوائم المالية",
+        "تقارير التدقيق والملاحظات",
+        "المساعدة في إطار الالتزامات القانونية"
+      ]
+    },
+    formation: {
+      kicker: "التكوين",
+      title: "التكوين",
+      desc: "نُحسّس فرقكم بالتنظيمات المحاسبية الجديدة، بأمثلة ملموسة وأجوبة عن أسئلتكم العملية.",
+      points: [
+        "التحسيس بالتنظيمات المحاسبية الجديدة",
+        "جلسات مكيّفة مع فرقكم",
+        "نقاشات عملية حول حالاتكم الملموسة"
       ]
     }
   };

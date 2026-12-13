@@ -1107,6 +1107,34 @@ html[data-theme="dark"] .theme-toggle .icon-moon {
   color: var(--gold);
 }
 
+/* CTA pleine largeur sous la grille */
+.service-cta {
+  grid-column: 1 / -1;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 1.4rem;
+}
+
+.service-cta-copy {
+  flex: 1 1 260px;
+}
+
+.service-cta-copy h3 {
+  margin: 0 0 0.25rem;
+}
+
+.service-cta-copy p {
+  flex-grow: 0;
+  margin: 0;
+  max-width: 62ch;
+}
+
+.service-cta .service-link {
+  align-self: center;
+  margin-top: 0;
+}
+
 /* =========================================================
    SIMULATEUR
    ========================================================= */
@@ -2828,6 +2856,15 @@ html[data-theme="dark"] .to-top:hover {
 
   .services-grid {
     grid-template-columns: 1fr;
+  }
+
+  .service-cta {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .service-cta .service-link {
+    align-self: flex-start;
   }
 
   .sim-card {
